@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/app-store-server-library-swift",
       "state" : {
-        "revision" : "ac7d41d3ef564265d6e8028357a7f4e5812f54da",
-        "version" : "6.0.0"
+        "revision" : "8fbcba8f7e360147e971334275d2759d817f75d7",
+        "version" : "7.0.0"
       }
     },
     {
