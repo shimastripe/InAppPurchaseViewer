@@ -46,6 +46,12 @@
     "%@" : {
 
     },
+    "%@ Realtime URL" : {
+
+    },
+    "%lld ms" : {
+
+    },
     "1. Download Apple Root Certificate." : {
       "localizations" : {
         "ja" : {
@@ -105,10 +111,16 @@
     "autoRenewStatus" : {
 
     },
+    "Average response time" : {
+
+    },
     "Bundle ID" : {
 
     },
     "bundleId" : {
+
+    },
+    "Cancel" : {
 
     },
     "Choose" : {
@@ -121,6 +133,12 @@
 
     },
     "com.shimastripe.XXXXXX" : {
+
+    },
+    "Configure the endpoint that receives real-time retention requests from the App Store. [Documentation](https://developer.apple.com/documentation/retentionmessaging)" : {
+
+    },
+    "Configured URL" : {
 
     },
     "consumptionRequestReason" : {
@@ -138,10 +156,19 @@
     "eligibleWinBackOfferIds" : {
 
     },
+    "Enter a valid request UUID." : {
+
+    },
+    "Enter an HTTPS URL of up to 256 characters." : {
+
+    },
     "Enter TransactionID ⤴" : {
 
     },
     "environment" : {
+
+    },
+    "Environment" : {
 
     },
     "expirationIntent" : {
@@ -166,6 +193,9 @@
         }
       }
     },
+    "Get" : {
+
+    },
     "Get a customer's in-app purchase transaction history for your app. [Link](https://developer.apple.com/documentation/appstoreserverapi/get_transaction_history)" : {
 
     },
@@ -179,6 +209,9 @@
 
     },
     "Get Notification History" : {
+
+    },
+    "Get Results" : {
 
     },
     "Get the statuses for all of a customer's auto-renewable subscriptions in your app. [Link](https://developer.apple.com/documentation/appstoreserverapi/get_all_subscription_statuses)" : {
@@ -226,6 +259,9 @@
     "No License Found" : {
 
     },
+    "No URL configured." : {
+
+    },
     "NOTE: Credentials are stored in Keychain. 2 steps are required." : {
       "localizations" : {
         "ja" : {
@@ -254,10 +290,19 @@
     "offerType" : {
 
     },
+    "Original Transaction ID" : {
+
+    },
     "originalPurchaseDate" : {
 
     },
     "originalTransactionId" : {
+
+    },
+    "Pending requests" : {
+
+    },
+    "Performance Test" : {
 
     },
     "price" : {
@@ -273,6 +318,12 @@
 
     },
     "quantity" : {
+
+    },
+    "Realtime URL" : {
+
+    },
+    "Recent Requests" : {
 
     },
     "recentSubscriptionStartDate" : {
@@ -294,10 +345,22 @@
     "renewalPrice" : {
 
     },
+    "Request ID" : {
+
+    },
     "Request only the notifications that haven't reached your server successfully. The response also includes notifications that the App Store server is currently retrying to send to your server." : {
 
     },
+    "Required success rate" : {
+
+    },
     "Reset Order" : {
+
+    },
+    "Response time limit" : {
+
+    },
+    "Retention Messaging API" : {
 
     },
     "Retrieves 200 items for a given period of time" : {
@@ -313,6 +376,9 @@
 
     },
     "Root Certificate" : {
+
+    },
+    "Run Test" : {
 
     },
     "Save AppleRootCA-G3.cer ✅" : {
@@ -346,10 +412,22 @@
     "status" : {
 
     },
+    "Status" : {
+
+    },
     "storefront" : {
 
     },
     "storefrontId" : {
+
+    },
+    "Submit" : {
+
+    },
+    "Submit to Production" : {
+
+    },
+    "Submit URL changes before testing. Use the original transaction ID of an active auto-renewable subscription in Sandbox." : {
 
     },
     "Subscription status" : {
@@ -361,10 +439,25 @@
     "SubscriptionKey.p8" : {
 
     },
+    "Success rate" : {
+
+    },
+    "Target URL" : {
+
+    },
+    "Test Results" : {
+
+    },
+    "Test started. Use Get Results to check its status." : {
+
+    },
     "Toggle column settings" : {
 
     },
     "tokenCreationDate" : {
+
+    },
+    "Total requests" : {
 
     },
     "transaction appTransactionId" : {
@@ -385,10 +478,16 @@
     "type" : {
 
     },
+    "Update the production URL?" : {
+
+    },
     "webOrderLineItemId" : {
 
     },
     "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" : {
+
+    },
+    "Your server must pass the Sandbox performance test before you can set the production URL." : {
 
     },
     "YYYYYYYYYY" : {

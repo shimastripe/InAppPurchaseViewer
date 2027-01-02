@@ -51,6 +51,17 @@ Get the statuses for all of a customer’s auto-renewable subscriptions in your 
   <img alt="example_get_all_subscription_status" src="https://github.com/shimastripe/InAppPurchaseViewer/assets/15936908/fdbdc08f-e14c-4671-9191-dd8ffdee036a">
 </div>
 
+### Retention Messaging API
+
+Open **Realtime URL & Testing** and choose Sandbox or Production in the toolbar.
+Use **Get** to load the configured URL, then edit it and choose **Submit** to save it.
+The [realtime URL](https://developer.apple.com/documentation/retentionmessaging/realtimeurl) must use HTTPS and contain at most 256 characters.
+
+In Sandbox, enter the original transaction ID of an active auto-renewable subscription and choose **Run Test**.
+Choose **Get Results** to check the latest test. To look up an earlier test, select its request ID from **Recent Requests** or paste it into the field.
+Recent Requests keeps successful test starts in memory until you quit the app or remove all settings.
+Apple requires a [passing Sandbox performance test](https://developer.apple.com/documentation/retentionmessaging/configure-realtime-url) before you can configure the production URL.
+
 ## How to contribute
 
 - [Docs](https://shimastripe.com/InAppPurchaseViewer/documentation)
