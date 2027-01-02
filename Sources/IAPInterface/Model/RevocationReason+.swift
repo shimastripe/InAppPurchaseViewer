@@ -17,6 +17,8 @@ extension RevocationReason: @retroactive CustomStringConvertible {
             "refundedDueToIssue"
         case .refundedForOtherReason:
             "refundedForOtherReason"
+        case .refundedDueToBundleUpgrade:
+            "refundedDueToBundleUpgrade"
         }
     }
 }

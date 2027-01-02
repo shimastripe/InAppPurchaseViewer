@@ -43,13 +43,13 @@ struct CaseIterableTests {
     /// UPDATE THIS TEST when AppStoreServerLibrary adds new NotificationTypeV2 cases.
     @Test
     func notificationTypeV2ExpectedCount() {
-        // As of app-store-server-library-swift 6.0.0
-        // Expected cases: subscribed, didChangeRenewalPref, didChangeRenewalStatus,
-        // offerRedeemed, didRenew, expired, didFailToRenew, gracePeriodExpired,
-        // priceIncrease, refund, refundDeclined, consumptionRequest, renewalExtended,
-        // revoke, test, renewalExtension, refundReversed, externalPurchaseToken, oneTimeCharge,
-        // rescindConsent
-        let expectedCount = 20
+        // As of app-store-server-library-swift 7.0.0
+        // Expected cases: consumptionRequest, didChangeRenewalPref, didChangeRenewalStatus,
+        // didFailToRenew, didRenew, expired, externalPurchaseToken, gracePeriodExpired,
+        // metadataUpdate, migration, offerRedeemed, oneTimeCharge, priceChange, priceIncrease,
+        // refund, refundDeclined, refundReversed, renewalExtended, renewalExtension,
+        // rescindConsent, revoke, subscribed, test, unclaimSeats
+        let expectedCount = 24
         #expect(
             NotificationTypeV2.allCases.count == expectedCount,
             """
@@ -91,12 +91,12 @@ struct CaseIterableTests {
     /// UPDATE THIS TEST when AppStoreServerLibrary adds new Subtype cases.
     @Test
     func subtypeExpectedCount() {
-        // As of app-store-server-library-swift 4.0.0 (API v1.18)
-        // Expected cases: initialBuy, resubscribe, downgrade, upgrade,
-        // autoRenewEnabled, autoRenewDisabled, voluntary, billingRetry,
-        // priceIncrease, gracePeriod, pending, accepted, billingRecovery,
-        // productNotForSale, summary, failure, unreported
-        let expectedCount = 17
+        // As of app-store-server-library-swift 7.0.0
+        // Expected cases: accepted, activeTokenReminder, autoRenewDisabled, autoRenewEnabled,
+        // billingRecovery, billingRetry, bundlePlanChange, created, decreaseQuantity, downgrade,
+        // failure, gracePeriod, increaseQuantity, initialBuy, pending, priceIncrease,
+        // productNotForSale, resubscribe, seats, summary, upgrade, unreported, voluntary
+        let expectedCount = 23
         #expect(
             Subtype.allCases.count == expectedCount,
             """
@@ -110,6 +110,25 @@ struct CaseIterableTests {
     }
 
     // MARK: - NotificationFilterOption Tests
+
+    @Test
+    func notificationFiltersCoverAllCases() {
+        let options = NotificationFilterOption.allOptions
+        #expect(Set(options.map(\.notificationType)) == Set(NotificationTypeV2.allCases))
+        #expect(Set(options.compactMap(\.subtype)) == Set(Subtype.allCases))
+    }
+
+    @Test(arguments: NotificationFilterOption.allOptions)
+    func notificationFilterHasEventAppearance(_ option: NotificationFilterOption) throws {
+        let payload = ResponseBodyV2DecodedPayload(
+            notificationType: option.notificationType, subtype: option.subtype,
+            notificationUUID: "notification-id")
+        let item = try #require(
+            NotificationHistoryItem(payload, transactionInfo: nil, renewalInfo: nil))
+
+        #expect(item.eventIcon != "questionmark")
+        #expect(item.eventColor != .black)
+    }
 
     /// Verifies that all NotificationFilterOption allOptions have unique ids
     @Test
@@ -128,7 +147,7 @@ struct CaseIterableTests {
     func notificationFilterOptionExpectedCount() {
         // Based on https://developer.apple.com/documentation/appstoreservernotifications/notificationtype
         // Only includes explicitly documented combinations
-        let expectedCount = 37
+        let expectedCount = 47
         #expect(
             NotificationFilterOption.allOptions.count == expectedCount,
             """

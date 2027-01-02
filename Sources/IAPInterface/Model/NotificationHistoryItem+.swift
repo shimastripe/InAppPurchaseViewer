@@ -11,18 +11,39 @@ extension NotificationHistoryItem {
 
     public var eventIcon: String {
         switch (notificationType, subType) {
-        case (.subscribed, .initialBuy), (.offerRedeemed, .initialBuy):
+        case (.subscribed, .initialBuy):
             return "play.fill"
-        case (.subscribed, .resubscribe), (.offerRedeemed, .resubscribe):
+        case (.subscribed, .resubscribe):
             return "memories"
+        case (.subscribed, .bundlePlanChange):
+            return "shippingbox.fill"
+        case (.offerRedeemed, _):
+            return "gift"
         case (.didRenew, nil), (.didChangeRenewalPref, .upgrade), (.renewalExtended, _),
-            (.renewalExtension, _),
-            (.priceIncrease, .accepted):
+            (.renewalExtension, _), (.priceIncrease, .accepted), (.migration, _), (.priceChange, _):
             return "arrow.triangle.2.circlepath"
+        case (.didChangeRenewalPref, .increaseQuantity):
+            if #available(macOS 15.0, *) {
+                return "person.2.badge.plus.fill"
+            }
+            return "person.crop.circle.badge.plus"
+        case (.didChangeRenewalPref, .decreaseQuantity):
+            if #available(macOS 15.0, *) {
+                return "person.2.badge.minus.fill"
+            }
+            return "person.crop.circle.badge.minus"
+        case (.unclaimSeats, _):
+            return "person.crop.circle.badge.minus"
         case (.didChangeRenewalPref, .downgrade), (.didChangeRenewalPref, nil),
-            (.didChangeRenewalStatus, .autoRenewEnabled),
-            (.didChangeRenewalStatus, .autoRenewDisabled):
+            (.didChangeRenewalStatus, nil), (.didChangeRenewalStatus, .autoRenewEnabled),
+            (.didChangeRenewalStatus, .autoRenewDisabled),
+            (.didChangeRenewalStatus, .bundlePlanChange):
             return "shuffle"
+        case (.metadataUpdate, _):
+            if #available(macOS 15.4, *) {
+                return "long.text.page.and.pencil.fill"
+            }
+            return "pencil"
         case (.didFailToRenew, .gracePeriod):
             return "clock.badge.exclamationmark"
         case (.gracePeriodExpired, nil), (.didFailToRenew, nil):
@@ -32,7 +53,8 @@ extension NotificationHistoryItem {
         case (.priceIncrease, .pending):
             return "signature"
         case (.revoke, _), (.expired, .voluntary), (.expired, .priceIncrease),
-            (.expired, .billingRetry):
+            (.expired, .billingRetry), (.expired, .productNotForSale),
+            (.expired, .bundlePlanChange):
             return "slash.circle"
         case (.consumptionRequest, _):
             return "person.fill.questionmark"
@@ -42,7 +64,8 @@ extension NotificationHistoryItem {
             return "exclamationmark.arrow.circlepath"
         case (.refundReversed, _):
             return "exclamationmark.arrow.triangle.2.circlepath"
-        case (.externalPurchaseToken, .unreported):
+        case (.externalPurchaseToken, .unreported), (.externalPurchaseToken, .activeTokenReminder),
+            (.externalPurchaseToken, .created):
             return "creditcard.fill"
         case (.oneTimeCharge, _):
             return "cart.circle.fill"
@@ -60,21 +83,23 @@ extension NotificationHistoryItem {
         switch (notificationType, subType) {
         case (.subscribed, _), (.offerRedeemed, _), (.didRenew, _), (.renewalExtended, _),
             (.renewalExtension, .summary), (.didChangeRenewalPref, .upgrade), (.refundReversed, _),
-            (.oneTimeCharge, _):
+            (.didChangeRenewalPref, .increaseQuantity), (.oneTimeCharge, _):
             return .green
-        case (.didFailToRenew, .gracePeriod):
+        case (.didFailToRenew, .gracePeriod), (.metadataUpdate, _), (.migration, _):
             return .blue
         case (.didChangeRenewalPref, .downgrade), (.didChangeRenewalPref, nil),
-            (.didChangeRenewalStatus, _), (.didFailToRenew, _),
-            (.gracePeriodExpired, _):
+            (.didChangeRenewalPref, .decreaseQuantity), (.didChangeRenewalStatus, _),
+            (.didFailToRenew, _), (.gracePeriodExpired, _):
             return .yellow
-        case (.expired, _), (.revoke, _), (.renewalExtension, .failure), (.refundDeclined, _):
+        case (.expired, _), (.revoke, _), (.renewalExtension, .failure), (.refundDeclined, _),
+            (.unclaimSeats, _):
             return .red
-        case (.priceIncrease, _):
+        case (.priceIncrease, _), (.priceChange, _):
             return .purple
         case (.consumptionRequest, _), (.refund, _):
             return .mint
-        case (.externalPurchaseToken, .unreported):
+        case (.externalPurchaseToken, .unreported), (.externalPurchaseToken, .activeTokenReminder),
+            (.externalPurchaseToken, .created):
             return .indigo
         case (.rescindConsent, _):
             return .orange

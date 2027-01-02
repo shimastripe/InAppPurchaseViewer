@@ -24,6 +24,8 @@ extension ExpirationIntent: @retroactive CustomStringConvertible {
             "productNotAvailable"
         case .other:
             "other"
+        case .leftSubscriptionBundle:
+            "leftSubscriptionBundle"
         }
     }
 }

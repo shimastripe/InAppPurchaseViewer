@@ -396,8 +396,8 @@ extension IAPModel {
             endDate: endDate,
             notificationType: filterOption?.notificationType,
             notificationSubtype: filterOption?.subtype,
-            transactionId: id,
-            onlyFailures: failuresFilter
+            onlyFailures: failuresFilter,
+            transactionId: id
         )
         let environment = environment
 
@@ -463,8 +463,8 @@ extension IAPModel {
             endDate: endDate,
             notificationType: filterOption?.notificationType,
             notificationSubtype: filterOption?.subtype,
-            transactionId: id,
-            onlyFailures: failuresFilter
+            onlyFailures: failuresFilter,
+            transactionId: id
         )
         let environment = environment
 
