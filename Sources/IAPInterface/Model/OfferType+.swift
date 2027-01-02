@@ -22,6 +22,8 @@ extension OfferType: @retroactive CustomStringConvertible {
             "offerCode"
         case .winBackOffer:
             "winBackOffer"
+        case .retentionOffer:
+            "retentionOffer"
         }
     }
 }

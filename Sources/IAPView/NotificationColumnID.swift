@@ -360,9 +360,7 @@ enum NotificationColumnID: String, CaseIterable, Identifiable, Codable {
         case .externalPurchaseId:
             item.externalPurchaseToken?.externalPurchaseId
         case .tokenCreationDate:
-            item.externalPurchaseToken?.tokenCreationDate.map {
-                Date(timeIntervalSince1970: TimeInterval($0))
-            }?.formatted()
+            item.externalPurchaseToken?.tokenCreationDate.formatted()
         // App Data
         case .appDataAppAppleId:
             item.appData?.appAppleId?.description

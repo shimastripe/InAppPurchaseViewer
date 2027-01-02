@@ -9,6 +9,8 @@ import Dependencies
 import DependenciesMacros
 import Foundation
 
+import enum AppStoreServerLibrary.OfferDiscountType
+
 @DependencyClient
 public struct AppStoreServerClient: Sendable {
 
@@ -68,6 +70,29 @@ extension AppStoreServerClient: TestDependencyKey {
                             year: year, month: month, day: day, hour: hour, minute: minute))
                 }
 
+        @Sendable func makeTransaction(
+            originalTransactionId: String, transactionId: String,
+            subscriptionGroupIdentifier: String? = nil,
+            purchaseDate: Date?, originalPurchaseDate: Date?, expiresDate: Date?,
+            transactionReason: TransactionReason? = nil, price: Int64,
+            offerType: OfferType? = nil, offerDiscountType: OfferDiscountType? = nil
+        ) throws -> JWSTransactionDecodedPayload {
+            try .init(
+                currency: "JPY",
+                environment: .sandbox,
+                expiresDate: expiresDate,
+                offerDiscountType: offerDiscountType,
+                offerType: offerType,
+                originalPurchaseDate: originalPurchaseDate,
+                originalTransactionId: originalTransactionId,
+                price: price,
+                purchaseDate: purchaseDate,
+                subscriptionGroupIdentifier: subscriptionGroupIdentifier,
+                transactionId: transactionId,
+                transactionReason: transactionReason
+            )
+        }
+
         return .init(
             fetchNotificationHistory: { _, _, _, _, _ in
                 NotificationHistoryModel(
@@ -76,123 +101,113 @@ extension AppStoreServerClient: TestDependencyKey {
                         .init(
                             .init(
                                 notificationType: .subscribed, subtype: .initialBuy,
-                                notificationUUID: "1", data: nil, version: nil,
-                                signedDate: makeDate(2024, 4, 1, 9, 0), summary: nil),
-                            transactionInfo: .init(
+                                signedDate: makeDate(2024, 4, 1, 9, 0), notificationUUID: "1"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "1000000000000000",
                                 transactionId: "1000000000000000",
                                 purchaseDate: makeDate(2024, 4, 1, 9, 0),
                                 originalPurchaseDate: makeDate(2024, 4, 1, 9, 0),
-                                expiresDate: makeDate(2024, 5, 1, 9, 0), environment: .sandbox,
-                                currency: "JPY", price: 0), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 5, 1, 9, 0),
+                                price: 0), renewalInfo: nil)!,
                         .init(
                             .init(
-                                notificationType: .didRenew, subtype: nil, notificationUUID: "2",
-                                data: nil, version: nil, signedDate: makeDate(2024, 5, 1, 9, 0),
-                                summary: nil),
-                            transactionInfo: .init(
+                                notificationType: .didRenew,
+                                signedDate: makeDate(2024, 5, 1, 9, 0), notificationUUID: "2"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "1000000000000000",
                                 transactionId: "1000000000000001",
                                 purchaseDate: makeDate(2024, 5, 1, 9, 0),
                                 originalPurchaseDate: makeDate(2024, 4, 1, 9, 0),
-                                expiresDate: makeDate(2024, 6, 1, 9, 0), environment: .sandbox,
-                                currency: "JPY", price: 500000), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 6, 1, 9, 0),
+                                price: 500000), renewalInfo: nil)!,
                         .init(
                             .init(
                                 notificationType: .didFailToRenew, subtype: .gracePeriod,
-                                notificationUUID: "3", data: nil, version: nil,
-                                signedDate: makeDate(2024, 6, 1, 9, 0), summary: nil),
-                            transactionInfo: .init(
+                                signedDate: makeDate(2024, 6, 1, 9, 0), notificationUUID: "3"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "1000000000000000",
                                 transactionId: "1000000000000001",
                                 purchaseDate: makeDate(2024, 5, 1, 9, 0),
                                 originalPurchaseDate: makeDate(2024, 4, 1, 9, 0),
-                                expiresDate: makeDate(2024, 6, 1, 9, 0), environment: .sandbox,
-                                currency: "JPY", price: 500000), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 6, 1, 9, 0),
+                                price: 500000), renewalInfo: nil)!,
                         .init(
                             .init(
-                                notificationType: .gracePeriodExpired, subtype: nil,
-                                notificationUUID: "4", data: nil, version: nil,
-                                signedDate: makeDate(2024, 6, 17, 9, 0), summary: nil),
-                            transactionInfo: .init(
+                                notificationType: .gracePeriodExpired,
+                                signedDate: makeDate(2024, 6, 17, 9, 0), notificationUUID: "4"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "1000000000000000",
                                 transactionId: "1000000000000001",
                                 purchaseDate: makeDate(2024, 5, 1, 9, 0),
                                 originalPurchaseDate: makeDate(2024, 4, 1, 9, 0),
-                                expiresDate: makeDate(2024, 6, 1, 9, 0), environment: .sandbox,
-                                currency: "JPY", price: 500000), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 6, 1, 9, 0),
+                                price: 500000), renewalInfo: nil)!,
                         .init(
                             .init(
                                 notificationType: .expired, subtype: .billingRetry,
-                                notificationUUID: "5", data: nil, version: nil,
-                                signedDate: makeDate(2024, 7, 1, 9, 0), summary: nil),
-                            transactionInfo: .init(
+                                signedDate: makeDate(2024, 7, 1, 9, 0), notificationUUID: "5"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "1000000000000000",
                                 transactionId: "1000000000000001",
                                 purchaseDate: makeDate(2024, 5, 1, 9, 0),
                                 originalPurchaseDate: makeDate(2024, 4, 1, 9, 0),
-                                expiresDate: makeDate(2024, 6, 1, 9, 0), environment: .sandbox,
-                                currency: "JPY", price: 500000), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 6, 1, 9, 0),
+                                price: 500000), renewalInfo: nil)!,
                         .init(
                             .init(
                                 notificationType: .subscribed, subtype: .initialBuy,
-                                notificationUUID: "6", data: nil, version: nil,
-                                signedDate: makeDate(2024, 8, 1, 9, 0), summary: nil),
-                            transactionInfo: .init(
+                                signedDate: makeDate(2024, 8, 1, 9, 0), notificationUUID: "6"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "2000000000000000",
                                 transactionId: "2000000000000000",
                                 purchaseDate: makeDate(2024, 8, 1, 9, 0),
                                 originalPurchaseDate: makeDate(2024, 8, 1, 9, 0),
-                                expiresDate: makeDate(2024, 9, 1, 9, 0), environment: .sandbox,
-                                currency: "JPY", price: 0), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 9, 1, 9, 0),
+                                price: 0), renewalInfo: nil)!,
                         .init(
                             .init(
-                                notificationType: .didRenew, subtype: nil,
-                                notificationUUID: "7", data: nil, version: nil,
-                                signedDate: makeDate(2024, 9, 1, 9, 0), summary: nil),
-                            transactionInfo: .init(
+                                notificationType: .didRenew,
+                                signedDate: makeDate(2024, 9, 1, 9, 0), notificationUUID: "7"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "2000000000000000",
                                 transactionId: "2000000000000001",
                                 purchaseDate: makeDate(2024, 9, 1, 9, 0),
                                 originalPurchaseDate: makeDate(2024, 8, 1, 9, 0),
-                                expiresDate: makeDate(2024, 10, 1, 9, 0), environment: .sandbox,
-                                currency: "JPY", price: 500000), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 10, 1, 9, 0),
+                                price: 500000), renewalInfo: nil)!,
                         .init(
                             .init(
                                 notificationType: .subscribed, subtype: .resubscribe,
-                                notificationUUID: "8", data: nil, version: nil,
-                                signedDate: makeDate(2024, 9, 1, 15, 0), summary: nil),
-                            transactionInfo: .init(
+                                signedDate: makeDate(2024, 9, 1, 15, 0), notificationUUID: "8"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "1000000000000000",
                                 transactionId: "1000000000000002",
                                 purchaseDate: makeDate(2024, 9, 1, 15, 0),
                                 originalPurchaseDate: makeDate(2024, 9, 1, 15, 0),
-                                expiresDate: makeDate(2024, 10, 1, 15, 0), environment: .sandbox,
-                                currency: "JPY", price: 500000), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 10, 1, 15, 0),
+                                price: 500000), renewalInfo: nil)!,
                         .init(
                             .init(
-                                notificationType: .didRenew, subtype: nil,
-                                notificationUUID: "9", data: nil, version: nil,
-                                signedDate: makeDate(2024, 10, 1, 9, 0), summary: nil),
-                            transactionInfo: .init(
+                                notificationType: .didRenew,
+                                signedDate: makeDate(2024, 10, 1, 9, 0), notificationUUID: "9"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "2000000000000000",
                                 transactionId: "2000000000000001",
                                 purchaseDate: makeDate(2024, 10, 1, 9, 0),
                                 originalPurchaseDate: makeDate(2024, 8, 1, 9, 0),
-                                expiresDate: makeDate(2024, 11, 1, 9, 0), environment: .sandbox,
-                                currency: "JPY", price: 500000), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 11, 1, 9, 0),
+                                price: 500000), renewalInfo: nil)!,
                         .init(
                             .init(
-                                notificationType: .didRenew, subtype: nil,
-                                notificationUUID: "10", data: nil, version: nil,
-                                signedDate: makeDate(2024, 10, 1, 15, 0), summary: nil),
-                            transactionInfo: .init(
+                                notificationType: .didRenew,
+                                signedDate: makeDate(2024, 10, 1, 15, 0), notificationUUID: "10"),
+                            transactionInfo: try makeTransaction(
                                 originalTransactionId: "1000000000000000",
                                 transactionId: "1000000000000003",
                                 purchaseDate: makeDate(2024, 10, 1, 15, 0),
                                 originalPurchaseDate: makeDate(2024, 9, 1, 15, 0),
-                                expiresDate: makeDate(2024, 11, 1, 15, 0), environment: .sandbox,
-                                currency: "JPY", price: 500000), renewalInfo: nil)!,
+                                expiresDate: makeDate(2024, 11, 1, 15, 0),
+                                price: 500000), renewalInfo: nil)!,
                     ])
             },
             fetchTransactionHistory: { _, _, _, _, _, _, _ in
@@ -200,53 +215,55 @@ extension AppStoreServerClient: TestDependencyKey {
                     revision: "revision", hasMore: true, bundleId: nil, appAppleId: nil,
                     environment: .sandbox,
                     items: [
-                        .init(
+                        try makeTransaction(
                             originalTransactionId: "1000000000000000",
                             transactionId: "1000000000000000",
                             purchaseDate: makeDate(2024, 4, 1, 9, 0),
                             originalPurchaseDate: makeDate(2024, 4, 1, 9, 0),
-                            expiresDate: makeDate(2024, 5, 1, 9, 0), offerType: .introductoryOffer,
-                            environment: .sandbox, transactionReason: .purchase, currency: "JPY",
-                            price: 0, offerDiscountType: .freeTrial),
-                        .init(
+                            expiresDate: makeDate(2024, 5, 1, 9, 0),
+                            transactionReason: .purchase,
+                            price: 0,
+                            offerType: .introductoryOffer,
+                            offerDiscountType: .freeTrial),
+                        try makeTransaction(
                             originalTransactionId: "1000000000000000",
                             transactionId: "1000000000000001",
                             purchaseDate: makeDate(2024, 5, 1, 9, 0),
                             originalPurchaseDate: makeDate(2024, 5, 1, 9, 0),
                             expiresDate: makeDate(2024, 6, 1, 9, 0),
-                            environment: .sandbox, transactionReason: .renewal, currency: "JPY",
+                            transactionReason: .renewal,
                             price: 500000),
-                        .init(
+                        try makeTransaction(
                             originalTransactionId: "1000000000000000",
                             transactionId: "1000000000000002",
                             purchaseDate: makeDate(2024, 6, 1, 9, 0),
                             originalPurchaseDate: makeDate(2024, 6, 1, 9, 0),
                             expiresDate: makeDate(2024, 7, 1, 9, 0),
-                            environment: .sandbox, transactionReason: .renewal, currency: "JPY",
+                            transactionReason: .renewal,
                             price: 500000),
-                        .init(
+                        try makeTransaction(
                             originalTransactionId: "1000000000000000",
                             transactionId: "1000000000000003",
                             purchaseDate: makeDate(2024, 7, 1, 9, 0),
                             originalPurchaseDate: makeDate(2024, 7, 1, 9, 0),
                             expiresDate: makeDate(2024, 8, 1, 9, 0),
-                            environment: .sandbox, transactionReason: .renewal, currency: "JPY",
+                            transactionReason: .renewal,
                             price: 500000),
-                        .init(
+                        try makeTransaction(
                             originalTransactionId: "1000000000000000",
                             transactionId: "1000000000000004",
                             purchaseDate: makeDate(2024, 10, 1, 15, 0),
                             originalPurchaseDate: makeDate(2024, 10, 1, 15, 0),
                             expiresDate: makeDate(2024, 11, 1, 15, 0),
-                            environment: .sandbox, transactionReason: .purchase, currency: "JPY",
+                            transactionReason: .purchase,
                             price: 500000),
-                        .init(
+                        try makeTransaction(
                             originalTransactionId: "1000000000000000",
                             transactionId: "1000000000000005",
                             purchaseDate: makeDate(2024, 12, 1, 9, 0),
                             originalPurchaseDate: makeDate(2024, 12, 1, 9, 0),
                             expiresDate: makeDate(2025, 1, 1, 9, 0),
-                            environment: .sandbox, transactionReason: .purchase, currency: "JPY",
+                            transactionReason: .purchase,
                             price: 500000),
                     ])
             },
@@ -259,14 +276,14 @@ extension AppStoreServerClient: TestDependencyKey {
                             items: [
                                 .init(
                                     status: .active, originalTransactionId: "1000000000000000",
-                                    transaction: .init(
+                                    transaction: try makeTransaction(
                                         originalTransactionId: "1000000000000000",
                                         transactionId: "1000000000000009",
                                         subscriptionGroupIdentifier: "1000000000000000",
                                         purchaseDate: makeDate(2024, 4, 1, 9, 0),
                                         originalPurchaseDate: makeDate(2024, 4, 1, 9, 0),
                                         expiresDate: makeDate(2024, 5, 1, 9, 0),
-                                        environment: .sandbox, currency: "JPY", price: 500000),
+                                        price: 500000),
                                     renewalInfo: nil)
                             ]),
                         .init(
@@ -275,14 +292,14 @@ extension AppStoreServerClient: TestDependencyKey {
                                 .init(
                                     status: .billingGracePeriod,
                                     originalTransactionId: "2000000000000000",
-                                    transaction: .init(
+                                    transaction: try makeTransaction(
                                         originalTransactionId: "2000000000000000",
                                         transactionId: "2000000000000004",
                                         subscriptionGroupIdentifier: "2000000000000000",
                                         purchaseDate: makeDate(2024, 7, 1, 9, 0),
                                         originalPurchaseDate: makeDate(2024, 7, 1, 9, 0),
                                         expiresDate: makeDate(2024, 7, 15, 9, 0),
-                                        environment: .sandbox, currency: "JPY", price: 980000),
+                                        price: 980000),
                                     renewalInfo: nil)
                             ]),
                         .init(
@@ -290,26 +307,26 @@ extension AppStoreServerClient: TestDependencyKey {
                             items: [
                                 .init(
                                     status: .expired, originalTransactionId: "3000000000000000",
-                                    transaction: .init(
+                                    transaction: try makeTransaction(
                                         originalTransactionId: "3000000000000000",
                                         transactionId: "3000000000000010",
                                         subscriptionGroupIdentifier: "3000000000000000",
                                         purchaseDate: makeDate(2024, 5, 1, 9, 0),
                                         originalPurchaseDate: makeDate(2024, 5, 1, 9, 0),
                                         expiresDate: makeDate(2024, 6, 1, 9, 0),
-                                        environment: .sandbox, currency: "JPY", price: 700000),
+                                        price: 700000),
                                     renewalInfo: nil)
                             ]),
                     ])
             },
             fetchTransactionInfo: { _, _, _, _ in
-                .init(
+                try makeTransaction(
                     originalTransactionId: "1000000000000000",
                     transactionId: "1000000000000005",
                     purchaseDate: makeDate(2024, 12, 1, 9, 0),
                     originalPurchaseDate: makeDate(2024, 4, 1, 9, 0),
                     expiresDate: makeDate(2025, 1, 1, 9, 0),
-                    environment: .sandbox, transactionReason: .renewal, currency: "JPY",
+                    transactionReason: .renewal,
                     price: 500000)
             })
     }()

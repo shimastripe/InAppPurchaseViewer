@@ -26,6 +26,13 @@
     {
       "target" : {
         "containerPath" : "container:..\/..",
+        "identifier" : "IAPInterfaceTests",
+        "name" : "IAPInterfaceTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:..\/..",
         "identifier" : "IAPModelTests",
         "name" : "IAPModelTests"
       }

@@ -79,12 +79,8 @@ extension AppStoreServerClient: DependencyKey {
                         hasMore: response.hasMore,
                         items: items
                     )
-                case .failure(
-                    let statusCode, let rawApiError, _, let errorMessage, let causedBy):
-                    throw AppStoreServerClientError.requestError(
-                        statusCode: statusCode, rawApiError: rawApiError,
-                        errorMessage: errorMessage,
-                        causedBy: causedBy)
+                case .failure(let failure):
+                    throw AppStoreServerClientError(failure)
                 }
             },
             fetchTransactionHistory: {
@@ -136,12 +132,8 @@ extension AppStoreServerClient: DependencyKey {
                         revision: response.revision, hasMore: response.hasMore,
                         bundleId: response.bundleId, appAppleId: response.appAppleId,
                         environment: response.environment, items: items)
-                case .failure(
-                    let statusCode, let rawApiError, _, let errorMessage, let causedBy):
-                    throw AppStoreServerClientError.requestError(
-                        statusCode: statusCode, rawApiError: rawApiError,
-                        errorMessage: errorMessage,
-                        causedBy: causedBy)
+                case .failure(let failure):
+                    throw AppStoreServerClientError(failure)
                 }
             },
             fetchAllSubscriptionStatuses: {
@@ -204,11 +196,8 @@ extension AppStoreServerClient: DependencyKey {
                     return .init(
                         environment: response.environment, bundleID: response.bundleId,
                         appAppleID: response.appAppleId, items: items)
-                case .failure(let statusCode, let rawApiError, _, let errorMessage, let causedBy):
-                    throw AppStoreServerClientError.requestError(
-                        statusCode: statusCode, rawApiError: rawApiError,
-                        errorMessage: errorMessage,
-                        causedBy: causedBy)
+                case .failure(let failure):
+                    throw AppStoreServerClientError(failure)
                 }
             },
             fetchTransactionInfo: {
@@ -238,12 +227,20 @@ extension AppStoreServerClient: DependencyKey {
                     }
                     return try await signedDataVerifier.verifyAndDecodeTransaction(
                         signedTransactionInfo)
-                case .failure(let statusCode, let rawApiError, _, let errorMessage, let causedBy):
-                    throw AppStoreServerClientError.requestError(
-                        statusCode: statusCode, rawApiError: rawApiError,
-                        errorMessage: errorMessage,
-                        causedBy: causedBy)
+                case .failure(let failure):
+                    throw AppStoreServerClientError(failure)
                 }
             })
     }()
+}
+
+extension AppStoreServerClient.AppStoreServerClientError {
+    fileprivate init(_ failure: APIFailure) {
+        self = .requestError(
+            statusCode: failure.statusCode,
+            rawApiError: failure.rawApiError,
+            errorMessage: failure.errorMessage,
+            causedBy: failure.causedBy
+        )
+    }
 }
