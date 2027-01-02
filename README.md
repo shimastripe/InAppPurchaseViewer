@@ -62,6 +62,19 @@ Choose **Get Results** to check the latest test. To look up an earlier test, sel
 Recent Requests keeps successful test starts in memory until you quit the app or remove all settings.
 Apple requires a [passing Sandbox performance test](https://developer.apple.com/documentation/retentionmessaging/configure-realtime-url) before you can configure the production URL.
 
+#### Messages
+
+Choose **Messages** in the sidebar, select Sandbox or Production, and click **Refresh** to load [message IDs and review states](https://developer.apple.com/documentation/retentionmessaging/get-message-list).
+Select a row to see its details. The app keeps the content of messages it submits in memory for the current session, separately for each environment. Apple doesn't return the original text or image references in the list.
+
+Use **New Message** to write a header and body, or **Edit as New** to revise a submission from this session.
+Each [submission](https://developer.apple.com/documentation/retentionmessaging/upload-message) needs a new UUID. Submitting a copy leaves the original message in place.
+The app refreshes review states after submission. Use **Refresh** to check again later.
+
+For a message image or up to five bullet points, use **Refresh Images** to choose an existing image, paste its ID, or select **Choose PNG…**.
+The editor checks the [PNG requirements](https://developer.apple.com/documentation/retentionmessaging/upload-image) locally. Confirm the file and environment with **Upload** to register the image separately. Its ID fills in automatically. Canceling the message leaves any uploaded images in place. Add alt text for each image.
+In Production, Apple must approve the message and its images before they can display.
+
 ## How to contribute
 
 - [Docs](https://shimastripe.com/InAppPurchaseViewer/documentation)

@@ -20,6 +20,26 @@ extension RetentionMessagingClient: DependencyKey {
         }
 
         return .init(
+            fetchMessages: { credential, environment in
+                let client = try makeClient(credential, environment)
+                return try await client.getMessageList().get().messageIdentifiers ?? []
+            },
+            uploadMessage: { messageID, message, credential, environment in
+                let client = try makeClient(credential, environment)
+                try await client.uploadMessage(
+                    messageIdentifier: messageID, uploadMessageRequestBody: message
+                ).get()
+            },
+            fetchImages: { credential, environment in
+                let client = try makeClient(credential, environment)
+                return try await client.getImageList().get().imageIdentifiers ?? []
+            },
+            uploadImage: { imageID, data, size, credential, environment in
+                let client = try makeClient(credential, environment)
+                try await client.uploadImage(
+                    imageIdentifier: imageID, image: data, imageSize: size
+                ).get()
+            },
             fetchRealtimeURL: { credential, environment in
                 let client = try makeClient(credential, environment)
                 let response = await client.getRealtimeURL()
@@ -46,8 +66,8 @@ extension RetentionMessagingClient: DependencyKey {
     }()
 }
 
-private extension APIResult {
-    func get() throws -> T {
+extension APIResult {
+    fileprivate func get() throws -> T {
         switch self {
         case .success(let response):
             return response

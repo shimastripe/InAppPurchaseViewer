@@ -38,17 +38,25 @@ struct RetentionMessagingView: View {
         }
         .toolbar {
             ToolbarItem {
-                Picker("Environment", selection: $model.environment) {
-                    ForEach(ServerEnvironment.allCases) {
-                        Label("\($0.description)", systemImage: $0.symbol)
-                            .labelStyle(.titleAndIcon)
-                            .tint($0.symbolColor)
-                            .tag($0)
-                    }
-                }
-                .labelsHidden()
+                RetentionEnvironmentPicker(selection: $model.environment)
             }
         }
+    }
+}
+
+struct RetentionEnvironmentPicker: View {
+    @Binding var selection: ServerEnvironment
+
+    var body: some View {
+        Picker("Environment", selection: $selection) {
+            ForEach(ServerEnvironment.allCases) {
+                Label("\($0.description)", systemImage: $0.symbol)
+                    .labelStyle(.titleAndIcon)
+                    .tint($0.symbolColor)
+                    .tag($0)
+            }
+        }
+        .labelsHidden()
     }
 }
 

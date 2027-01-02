@@ -16,6 +16,7 @@ public final class RetentionMessagingModel {
         case configureRealtimeURL(String)
         case initiatePerformanceTest
         case fetchPerformanceTestResults
+        case messages(RetentionMessagesModel.Action)
     }
 
     public struct RequestCandidate: Equatable, Sendable {
@@ -24,6 +25,7 @@ public final class RetentionMessagingModel {
     }
 
     public let environment: ServerEnvironment
+    public let messages = RetentionMessagesModel()
     public var realtimeURL = ""
     public var originalTransactionID = ""
     public private(set) var requestCandidates: [RequestCandidate] = []
@@ -76,10 +78,13 @@ public final class RetentionMessagingModel {
     }
 
     func execute(action: Action, credential: IAPEnvironment) async {
-        guard !isLoading else { return }
         @Dependency(RetentionMessagingClient.self) var client
 
         switch action {
+        case .messages(let action):
+            await messages.execute(action: action, credential: credential, environment: environment)
+        case _ where isLoading:
+            return
         case .fetchRealtimeURL:
             realtimeURLState.restartLoading()
             do {

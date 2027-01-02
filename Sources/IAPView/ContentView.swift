@@ -17,6 +17,7 @@ public struct ContentView: View {
         case transactionInfo
         case subscriptionStatus
         case retentionMessaging
+        case retentionMessages
 
         var title: String {
             switch self {
@@ -30,6 +31,8 @@ public struct ContentView: View {
                 "Get All Subscription Statuses"
             case .retentionMessaging:
                 "Realtime URL & Testing"
+            case .retentionMessages:
+                "Messages"
             }
         }
     }
@@ -83,6 +86,8 @@ public struct ContentView: View {
                         Text(Destination.retentionMessaging.title)
                             .tag(Destination.retentionMessaging)
                             .lineLimit(2)
+                        Text(Destination.retentionMessages.title)
+                            .tag(Destination.retentionMessages)
                     }
                 }
                 .listStyle(.sidebar)
@@ -100,6 +105,8 @@ public struct ContentView: View {
                     SubscriptionStatusView()
                 case .retentionMessaging:
                     RetentionMessagingView()
+                case .retentionMessages:
+                    RetentionMessagesView()
                 }
             }
         }
