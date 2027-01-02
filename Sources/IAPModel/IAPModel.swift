@@ -68,6 +68,17 @@ public final class IAPModel {
     public var transactionID = ""
     public var environment: ServerEnvironment = .production
 
+    // MARK: - Retention Messaging
+    private var sandboxMessaging = RetentionMessagingModel(environment: .sandbox)
+    private var productionMessaging = RetentionMessagingModel(environment: .production)
+
+    public var retentionMessaging: RetentionMessagingModel {
+        switch environment {
+        case .sandbox: sandboxMessaging
+        case .production: productionMessaging
+        }
+    }
+
     // MARK: - Transaction Info parameters
     public var isTransactionInfoStaledParameters = false
     public var transactionInfoTransactionID = ""
@@ -150,6 +161,8 @@ extension IAPModel {
         case fetchTransactionInfo(transactionID: String)
         case reloadTransactionInfo(transactionID: String)
         case clearTransactionInfoError
+
+        case retentionMessaging(RetentionMessagingModel.Action, environment: ServerEnvironment)
     }
 
     @MainActor
@@ -226,6 +239,8 @@ extension IAPModel {
 
                 try await credentialClient.remove()
                 credentialState.clear()
+                sandboxMessaging = RetentionMessagingModel(environment: .sandbox)
+                productionMessaging = RetentionMessagingModel(environment: .production)
 
                 try await rootCertificateClient.remove()
                 rootCertificateState.clear()
@@ -347,6 +362,12 @@ extension IAPModel {
 
         case .clearTransactionInfoError:
             fetchTransactionInfoState.clearFailure()
+
+        case .retentionMessaging(let action, let environment):
+            guard environment == self.environment, let credential = credentialState.value else {
+                return
+            }
+            await retentionMessaging.execute(action: action, credential: credential)
         }
     }
 }

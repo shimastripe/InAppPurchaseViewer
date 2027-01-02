@@ -46,6 +46,12 @@
     "%@" : {
 
     },
+    "%@ Realtime URL" : {
+
+    },
+    "%lld ms" : {
+
+    },
     "1. Download Apple Root Certificate." : {
       "localizations" : {
         "ja" : {
@@ -75,7 +81,13 @@
     "Account" : {
 
     },
+    "Add Bullet Point" : {
+
+    },
     "All Types" : {
+
+    },
+    "Alt text" : {
 
     },
     "App Apple ID" : {
@@ -85,6 +97,12 @@
 
     },
     "appAccountToken" : {
+
+    },
+    "Apple hasn't returned a status for this ID. Refresh to check again." : {
+
+    },
+    "Apple returns only the message ID and status. Content is available for messages submitted during this session." : {
 
     },
     "appTransactionId" : {
@@ -105,13 +123,37 @@
     "autoRenewStatus" : {
 
     },
+    "Average response time" : {
+
+    },
+    "Body" : {
+
+    },
+    "Bullet Point" : {
+
+    },
+    "Bullet point %lld" : {
+
+    },
     "Bundle ID" : {
 
     },
     "bundleId" : {
 
     },
+    "Cancel" : {
+
+    },
+    "Checking PNG…" : {
+
+    },
     "Choose" : {
+
+    },
+    "Choose an image that matches this use." : {
+
+    },
+    "Choose PNG…" : {
 
     },
     "Close" : {
@@ -121,6 +163,12 @@
 
     },
     "com.shimastripe.XXXXXX" : {
+
+    },
+    "Configure the endpoint that receives real-time retention requests from the App Store. [Documentation](https://developer.apple.com/documentation/retentionmessaging)" : {
+
+    },
+    "Configured URL" : {
 
     },
     "consumptionRequestReason" : {
@@ -135,13 +183,31 @@
     "Download AppleRootCA-G3.cer" : {
 
     },
+    "Edit as New" : {
+
+    },
     "eligibleWinBackOfferIds" : {
+
+    },
+    "Enter a valid image UUID." : {
+
+    },
+    "Enter a valid message UUID." : {
+
+    },
+    "Enter a valid request UUID." : {
+
+    },
+    "Enter an HTTPS URL of up to 256 characters." : {
 
     },
     "Enter TransactionID ⤴" : {
 
     },
     "environment" : {
+
+    },
+    "Environment" : {
 
     },
     "expirationIntent" : {
@@ -156,6 +222,9 @@
     "Fetch App Store API..." : {
 
     },
+    "Filter by ID or header" : {
+
+    },
     "Generate an in-app purchase key via App Store Connect" : {
       "localizations" : {
         "ja" : {
@@ -165,6 +234,12 @@
           }
         }
       }
+    },
+    "Generate ID" : {
+
+    },
+    "Get" : {
+
     },
     "Get a customer's in-app purchase transaction history for your app. [Link](https://developer.apple.com/documentation/appstoreserverapi/get_transaction_history)" : {
 
@@ -181,6 +256,9 @@
     "Get Notification History" : {
 
     },
+    "Get Results" : {
+
+    },
     "Get the statuses for all of a customer's auto-renewable subscriptions in your app. [Link](https://developer.apple.com/documentation/appstoreserverapi/get_all_subscription_statuses)" : {
 
     },
@@ -193,13 +271,31 @@
     "gracePeriodExpiresDate" : {
 
     },
+    "Header" : {
+
+    },
+    "Header position" : {
+
+    },
     "Hide All" : {
+
+    },
+    "Image ID" : {
+
+    },
+    "Image status" : {
+
+    },
+    "Images and bullet points are for text-based messages. Apple reviews images separately." : {
 
     },
     "In-app purchase history" : {
 
     },
     "inAppOwnershipType" : {
+
+    },
+    "Include an image" : {
 
     },
     "isInBillingRetryPeriod" : {
@@ -223,7 +319,28 @@
     "Licenses" : {
 
     },
+    "Message Details" : {
+
+    },
+    "Message ID" : {
+
+    },
+    "Message Image" : {
+
+    },
+    "Messages" : {
+
+    },
+    "New Message" : {
+
+    },
     "No License Found" : {
+
+    },
+    "No messages" : {
+
+    },
+    "No URL configured." : {
 
     },
     "NOTE: Credentials are stored in Keychain. 2 steps are required." : {
@@ -254,10 +371,28 @@
     "offerType" : {
 
     },
+    "Opaque PNG · 1024 × 1024 px" : {
+
+    },
+    "Opaque PNG · 3840 × 160–2160 px or 5244 × 2950 px" : {
+
+    },
+    "Original Transaction ID" : {
+
+    },
     "originalPurchaseDate" : {
 
     },
     "originalTransactionId" : {
+
+    },
+    "Pending requests" : {
+
+    },
+    "Performance Test" : {
+
+    },
+    "Place header above image" : {
 
     },
     "price" : {
@@ -275,7 +410,25 @@
     "quantity" : {
 
     },
+    "Realtime URL" : {
+
+    },
+    "Recent Requests" : {
+
+    },
     "recentSubscriptionStartDate" : {
+
+    },
+    "Refresh" : {
+
+    },
+    "Refresh Images" : {
+
+    },
+    "Refresh to load %@ messages" : {
+
+    },
+    "Remove" : {
 
     },
     "Remove all settings" : {
@@ -294,10 +447,22 @@
     "renewalPrice" : {
 
     },
+    "Request ID" : {
+
+    },
     "Request only the notifications that haven't reached your server successfully. The response also includes notifications that the App Store server is currently retrying to send to your server." : {
 
     },
+    "Required success rate" : {
+
+    },
     "Reset Order" : {
+
+    },
+    "Response time limit" : {
+
+    },
+    "Retention Messaging API" : {
 
     },
     "Retrieves 200 items for a given period of time" : {
@@ -313,6 +478,9 @@
 
     },
     "Root Certificate" : {
+
+    },
+    "Run Test" : {
 
     },
     "Save AppleRootCA-G3.cer ✅" : {
@@ -346,10 +514,34 @@
     "status" : {
 
     },
+    "Status" : {
+
+    },
     "storefront" : {
 
     },
     "storefrontId" : {
+
+    },
+    "Submit" : {
+
+    },
+    "Submit retention messages and check their review status. [Documentation](https://developer.apple.com/documentation/retentionmessaging/upload-message)" : {
+
+    },
+    "Submit this message to Production?" : {
+
+    },
+    "Submit to Production" : {
+
+    },
+    "Submit URL changes before testing. Use the original transaction ID of an active auto-renewable subscription in Sandbox." : {
+
+    },
+    "Submitted" : {
+
+    },
+    "Submitting creates a new message. Previous submissions remain unchanged." : {
 
     },
     "Subscription status" : {
@@ -361,10 +553,31 @@
     "SubscriptionKey.p8" : {
 
     },
+    "Success rate" : {
+
+    },
+    "Target URL" : {
+
+    },
+    "Test Results" : {
+
+    },
+    "Test started. Use Get Results to check its status." : {
+
+    },
+    "Text" : {
+
+    },
+    "This message ID is already in use. Generate a new ID." : {
+
+    },
     "Toggle column settings" : {
 
     },
     "tokenCreationDate" : {
+
+    },
+    "Total requests" : {
 
     },
     "transaction appTransactionId" : {
@@ -385,10 +598,22 @@
     "type" : {
 
     },
+    "Update the production URL?" : {
+
+    },
+    "Updated %@" : {
+
+    },
+    "Upload to %@" : {
+
+    },
     "webOrderLineItemId" : {
 
     },
     "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" : {
+
+    },
+    "Your server must pass the Sandbox performance test before you can set the production URL." : {
 
     },
     "YYYYYYYYYY" : {

@@ -235,7 +235,7 @@ extension AppStoreServerClient: DependencyKey {
 }
 
 extension AppStoreServerClient.AppStoreServerClientError {
-    fileprivate init(_ failure: APIFailure) {
+    init(_ failure: APIFailure) {
         self = .requestError(
             statusCode: failure.statusCode,
             rawApiError: failure.rawApiError,
